@@ -14,6 +14,11 @@
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
+      "description": "Pinning the version already in use to its digest brings in no new code, so there is nothing to wait for. Without this, pins without a release date keep renovate/stability-days pending forever",
+      "matchUpdateTypes": ["pin", "pinDigest"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Dozens of small updates: batch every non-major one into a single weekly PR (one CI run, one deploy). Majors still come one by one",
       "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "all non-major dependencies",
