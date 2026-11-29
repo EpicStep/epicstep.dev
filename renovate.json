@@ -1,0 +1,29 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigestsToSemver", "docker:pinDigests"],
+  "automerge": true,
+  "automergeType": "pr",
+  "platformAutomerge": true,
+  "reviewers": ["EpicStep"],
+  "semanticCommits": "enabled",
+  "minimumReleaseAge": "3 days",
+  "packageRules": [
+    {
+      "description": "Supply-chain cooldown for images too. Docker Hub loses release dates for repos with >1000 tags (renovatebot/renovate#46925) and gcr.io reports none, so undated image updates pass through instead of being blocked forever",
+      "matchDatasources": ["docker"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Dozens of small updates: batch every non-major one into a single weekly PR (one CI run, one deploy). Majors still come one by one",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
+      "groupName": "all non-major dependencies",
+      "schedule": ["* 0-5 * * 1"]
+    },
+    {
+      "description": "A released action version must never change its commit: ignore digest-only updates (a moved tag is a red flag)",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["digest"],
+      "enabled": false
+    }
+  ]
+}
