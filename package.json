@@ -8,7 +8,7 @@
     "start": "next start"
   },
   "dependencies": {
-    "@vega-ui/icons": "^2.2.1",
+    "@vega-ui/icons": "^3.0.0",
     "@vega-ui/react": "^2.2.1",
     "@vega-ui/theme-core": "latest",
     "@vega-ui/utils": "^2.2.1",
